@@ -1,45 +1,98 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0e14"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090c12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>Life OS</title><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="topbar"><div><div class="eyebrow">YOUR PERSONAL COMMAND CENTER</div><h1>Life <span>OS</span></h1></div><div class="date-pill" id="todayDate"></div></header>
+<header class="top">
+  <div><div class="eyebrow">YOUR PERSONAL COMMAND CENTRE</div><h1>Life <span>OS</span></h1><p class="sub" id="dateLine"></p></div>
+  <div class="avatar">LO</div>
+</header>
 <main>
-<section class="hero card"><div class="hero-row"><div><div class="eyebrow">TODAY'S MOMENTUM</div><h2 id="greeting">Make today count.</h2><p id="dayContext">A steady day beats a perfect day.</p></div><div class="ring" id="progressRing"><strong id="progressPct">0%</strong><small>done</small></div></div><div class="progress-track"><div id="progressBar"></div></div><div class="stats"><div><b id="doneCount">0</b><small>completed</small></div><div><b id="taskCount">0</b><small>planned</small></div><div><b>8h</b><small>sleep goal</small></div></div></section>
-<nav class="tabs" aria-label="Sections"><button class="tab active" data-tab="today">Today</button><button class="tab" data-tab="italian">Italian</button><button class="tab" data-tab="health">Health</button><button class="tab" data-tab="settings">Settings</button></nav>
+<section class="hero">
+ <div class="hero-copy"><div class="eyebrow">TODAY, AT YOUR PACE</div><h2 id="heroTitle">Build a day you can repeat.</h2><p id="heroSub">Small consistent steps are enough.</p></div>
+ <div class="ring" id="ring"><div><strong id="percent">0%</strong><small>complete</small></div></div>
+ <div class="progress"><i id="progressBar"></i></div>
+ <div class="hero-stats"><div><b id="doneCount">0</b><span>done</span></div><div><b id="totalCount">0</b><span>planned</span></div><div><b>8h</b><span>sleep target</span></div></div>
+</section>
+<nav class="tabs">
+ <button class="tab active" data-tab="today">Today</button><button class="tab" data-tab="italian">Italian</button><button class="tab" data-tab="health">Health</button><button class="tab" data-tab="settings">Settings</button>
+</nav>
 <section id="today" class="panel active">
- <div class="section-head"><div><div class="eyebrow">YOUR RHYTHM</div><h2>Daily schedule</h2></div><span class="tag" id="dayType">WORKDAY</span></div>
- <div class="schedule" id="scheduleList"></div>
- <div class="section-head spaced"><div><div class="eyebrow">SMALL WINS</div><h2>Daily checklist</h2></div><span class="muted" id="checklistDate"></span></div>
- <div id="taskList" class="task-list"></div>
- <div class="card tip"><span class="tip-icon">✦</span><div><b>Remember</b><p>Use quiet call gaps for bite-sized Italian practice. Stay available for work first; no need to force a lesson into every gap.</p></div></div>
+ <div class="section-head"><div><div class="eyebrow">YOUR REALISTIC ROUTINE</div><h2 id="scheduleTitle">Today's rhythm</h2></div><span class="pill" id="dayBadge">WORKDAY</span></div>
+ <div id="nextUp" class="next-card"><span class="eyebrow">NEXT UP</span><b>Keep your day moving</b></div>
+ <div id="schedule" class="timeline"></div>
+ <div class="section-head gap-top"><div><div class="eyebrow">DAILY WINS</div><h2>Checklist</h2></div><span class="muted" id="checkCount">0 / 0</span></div>
+ <div id="checklist" class="checklist"></div>
+ <div class="note-card"><span>✦</span><div><b>Protect your energy</b><p>Sleep, time with your wife and recovery are part of the plan—not rewards you have to earn.</p></div></div>
 </section>
 <section id="italian" class="panel">
- <div class="section-head"><div><div class="eyebrow">12-MONTH ITALY PLAN</div><h2>Italian practice</h2></div><span class="tag purple">BEGINNER · A0</span></div>
- <div class="card italian-hero"><div class="eyebrow">DAILY TARGET</div><div class="big-number"><span id="italianMinutes">0</span><small> / 45 min</small></div><div class="progress-track"><div id="italianBar"></div></div><p>Short sessions count. Log minutes whenever you get a genuine gap between calls.</p></div>
- <div class="card"><h3>Log a practice session</h3><p class="muted">Choose what you worked on. Your progress stays on this device.</p><div class="practice-buttons"><button data-min="5" data-kind="Vocabulary">+5 vocabulary</button><button data-min="10" data-kind="Listening">+10 listening</button><button data-min="15" data-kind="Lesson">+15 lesson</button><button data-min="10" data-kind="Speaking">+10 speaking</button></div><label class="field-label" for="italianNote">New words or notes</label><textarea id="italianNote" placeholder="e.g. buongiorno = good morning"></textarea><button class="primary full" id="saveNote">Save note</button><div id="notesList" class="notes-list"></div></div>
- <div class="card"><h3>Your learning roadmap</h3><div class="roadmap"><div><span>01</span><section><b>Months 1–3 · A1</b><p>Pronunciation, greetings, basic sentences and everyday vocabulary.</p></section></div><div><span>02</span><section><b>Months 4–6 · A2</b><p>Shopping, travel, appointments and everyday conversations.</p></section></div><div><span>03</span><section><b>Months 7–9 · B1 foundation</b><p>Explain experiences, opinions and common problems.</p></section></div><div><span>04</span><section><b>Months 10–12 · Practical Italian</b><p>Workplace language, interviews and life administration.</p></section></div></div></div>
+ <div class="section-head"><div><div class="eyebrow">ONE YEAR UNTIL ITALY</div><h2>Italian practice</h2></div><span class="pill purple">BEGINNER · A0</span></div>
+ <div class="feature-card">
+  <div class="eyebrow">TODAY'S PRACTICE</div><div class="minutes"><strong id="minutesToday">0</strong><span> / 45 min</span></div><div class="progress"><i id="italianProgress"></i></div>
+  <p>Use quiet call gaps for short, interruptible practice. Keep grammar and speaking for focused time.</p>
+  <div class="practice-grid">
+   <button data-min="5" data-type="Vocabulary"><b>+5</b><small>Vocabulary</small></button>
+   <button data-min="10" data-type="Listening"><b>+10</b><small>Listening</small></button>
+   <button data-min="10" data-type="Lesson"><b>+10</b><small>Lesson</small></button>
+   <button data-min="5" data-type="Speaking"><b>+5</b><small>Speaking</small></button>
+  </div>
+ </div>
+ <div class="card">
+  <div class="card-head"><h3>Today's useful Italian</h3><span class="pill">A1</span></div>
+  <div class="phrase"><b>Buongiorno</b><span>Good morning / good day</span></div>
+  <div class="phrase"><b>Come stai?</b><span>How are you?</span></div>
+  <div class="phrase"><b>Vorrei un caffè, per favore.</b><span>I would like a coffee, please.</span></div>
+  <p class="muted small">Say each phrase aloud when you're free. Tap “Practised” when done.</p>
+  <button class="secondary full" id="phraseDone">Mark phrases practised</button>
+ </div>
+ <div class="card">
+  <h3>Save a word or sentence</h3><textarea id="italianNote" placeholder="Italian word or sentence — meaning — example"></textarea><button class="primary full" id="saveNote">Save to my notebook</button><div id="notes" class="notes"></div>
+ </div>
+ <div class="card">
+  <h3>Your 12-month roadmap</h3>
+  <div class="roadmap"><div><b>Months 1–3 · A1</b><p>Sounds, greetings, basic grammar and everyday phrases.</p></div><div><b>Months 4–6 · A2</b><p>Shopping, appointments, travel and daily conversations.</p></div><div><b>Months 7–9 · B1 foundation</b><p>Talk about experiences, plans, needs and common problems.</p></div><div><b>Months 10–12 · Real-life Italian</b><p>Workplace conversations, interviews and settling-in vocabulary.</p></div></div>
+ </div>
 </section>
 <section id="health" class="panel">
- <div class="section-head"><div><div class="eyebrow">CONSISTENCY OVER INTENSITY</div><h2>Health & fitness</h2></div></div>
- <div class="health-grid"><div class="card metric"><small>WEIGHT GOAL</small><b id="latestWeight">—</b><span>kg · latest entry</span></div><div class="card metric"><small>WAIST</small><b id="latestWaist">—</b><span>cm · latest entry</span></div></div>
- <div class="card"><h3>Log a measurement</h3><div class="form-row"><label>Weight (kg)<input id="weightInput" type="number" min="1" max="400" step="0.1" placeholder="e.g. 80"></label><label>Waist (cm)<input id="waistInput" type="number" min="1" max="250" step="0.5" placeholder="e.g. 96"></label></div><button class="primary full" id="saveMeasurement">Save measurement</button><div id="measurementHistory" class="history"></div></div>
- <div class="card"><h3>Weekly movement plan</h3><div class="workout"><span>MON</span><div><b>Full body A</b><small>Squats · push-ups · glute bridges · plank</small></div><em>30 min</em></div><div class="workout"><span>TUE</span><div><b>Walk</b><small>Brisk, comfortable pace</small></div><em>30 min</em></div><div class="workout"><span>WED</span><div><b>Full body B</b><small>Rows · lunges · shoulder press · dead bugs</small></div><em>30 min</em></div><div class="workout"><span>THU</span><div><b>Recovery</b><small>Easy walk and mobility</small></div><em>20 min</em></div><div class="workout"><span>FRI</span><div><b>Full body C</b><small>Squats · hip hinges · rows · core</small></div><em>30 min</em></div><div class="workout"><span>SAT</span><div><b>Longer walk</b><small>Relaxed outdoor walk</small></div><em>40 min</em></div><div class="workout"><span>SUN</span><div><b>Rest</b><small>Recovery and enjoy your day</small></div><em>Rest</em></div></div>
- <div class="card tip"><span class="tip-icon">♥</span><div><b>Health note</b><p>Start gently and build up. Stop exercise if you experience unusual breathlessness, chest pain or dizziness and seek medical advice.</p></div></div>
+ <div class="section-head"><div><div class="eyebrow">HEALTH WITHOUT EXTREMES</div><h2>Health & fitness</h2></div></div>
+ <div class="metrics"><div class="metric"><span>Latest weight</span><b id="weightLatest">—</b><small>kg</small></div><div class="metric"><span>Latest waist</span><b id="waistLatest">—</b><small>cm</small></div></div>
+ <div class="card">
+  <h3>Log a measurement</h3><div class="fields"><label>Weight (kg)<input id="weight" type="number" min="1" max="400" step=".1" placeholder="e.g. 80"></label><label>Waist (cm)<input id="waist" type="number" min="1" max="250" step=".5" placeholder="e.g. 96"></label></div><button class="primary full" id="saveMeasure">Save measurement</button><div id="history" class="history"></div>
+ </div>
+ <div class="card"><div class="card-head"><h3>Weekly movement</h3><span class="pill">At home</span></div>
+  <div class="workout"><span>MON</span><div><b>Strength A</b><small>Chair squats · wall/incline push-ups · glute bridges · dead bugs</small></div><em>20–30m</em></div>
+  <div class="workout"><span>TUE</span><div><b>Walk</b><small>Comfortable brisk pace</small></div><em>30–45m</em></div>
+  <div class="workout"><span>WED</span><div><b>Strength B</b><small>Reverse lunges · backpack rows · hip hinges · bird dogs</small></div><em>20–30m</em></div>
+  <div class="workout"><span>THU</span><div><b>Recovery</b><small>Easy walk and mobility</small></div><em>15–20m</em></div>
+  <div class="workout"><span>FRI</span><div><b>Strength C</b><small>Squats · incline push-ups · rows · glute bridges</small></div><em>20–30m</em></div>
+  <div class="workout"><span>SAT</span><div><b>Longer walk</b><small>Enjoyable outdoor movement</small></div><em>40–45m</em></div>
+  <div class="workout"><span>SUN</span><div><b>Rest</b><small>Recovery is productive too</small></div><em>Rest</em></div>
+ </div>
+ <div class="note-card"><span>♥</span><div><b>Keep it gradual</b><p>Walking helps, and strength work supports muscle while you lose overall body fat. Belly fat cannot be targeted separately. Stop if exercise causes unusual breathlessness, chest pain or dizziness.</p></div></div>
 </section>
 <section id="settings" class="panel">
- <div class="section-head"><div><div class="eyebrow">MAKE IT YOURS</div><h2>Settings & backup</h2></div></div>
- <div class="card"><h3>Work week</h3><p class="muted">Select your three fixed office days. Saturday and Sunday are off.</p><div class="day-picker" id="officeDays"></div><button class="primary full" id="saveOfficeDays">Save office days</button></div>
- <div class="card"><h3>Reminder preferences</h3><p class="muted">Choose the reminders you want. This offline version can show reminders while the app is open; scheduled notifications while it is closed need a push-notification service.</p><label class="switch-row"><span><b>Wake up · 1:30 PM</b><small>Start your day gently</small></span><input type="checkbox" data-reminder="wake"></label><label class="switch-row"><span><b>Walk · 3:00 PM</b><small>Movement and time with your wife</small></span><input type="checkbox" data-reminder="walk"></label><label class="switch-row"><span><b>Second job · 4:00 PM</b><small>One focused hour</small></span><input type="checkbox" data-reminder="second"></label><label class="switch-row"><span><b>Wind down · 4:15 AM</b><small>Prepare for sleep after commute</small></span><input type="checkbox" data-reminder="sleep"></label><button class="secondary full" id="enableNotifications">Enable in-app notifications</button><div id="notificationStatus" class="status"></div></div>
- <div class="card"><h3>Your data</h3><p class="muted">Everything is stored locally in this browser on this iPhone. Export a backup regularly, especially before clearing Safari data.</p><div class="button-row"><button class="secondary" id="exportData">Export backup</button><label class="secondary file-button">Import backup<input type="file" id="importData" accept="application/json"></label></div><button class="danger full" id="resetData">Reset all app data</button></div>
- <div class="card"><h3>Install on iPhone</h3><ol class="install-steps"><li>Open this app's hosted address in Safari.</li><li>Tap the Share icon.</li><li>Choose <b>Add to Home Screen</b>.</li><li>Open Life OS from your Home Screen.</li></ol><p class="muted tiny">A secure HTTPS host is required for installation and offline support. This starter package does not publish itself online.</p></div>
+ <div class="section-head"><div><div class="eyebrow">PERSONALISE YOUR LIFE OS</div><h2>Settings & backup</h2></div></div>
+ <div class="card"><h3>Your office days</h3><p class="muted">Choose your three fixed office days. Saturday and Sunday stay off.</p><div class="day-grid" id="officeDays"></div><button class="primary full" id="saveOffice">Save office days</button><p class="muted small" id="officeStatus"></p></div>
+ <div class="card"><h3>Reminder settings</h3><p class="muted">On iPhone, this installed web app can request notification permission, but dependable scheduled alerts while fully closed require a push service. These settings do not silently create alarms.</p>
+  <label class="reminder"><span><b>Wake up</b><small>1:30 PM</small></span><input type="checkbox" data-rem="wake"></label>
+  <label class="reminder"><span><b>Walk + wife time</b><small>3:00 PM</small></span><input type="checkbox" data-rem="walk"></label>
+  <label class="reminder"><span><b>Second job</b><small>4:00 PM</small></span><input type="checkbox" data-rem="job"></label>
+  <label class="reminder"><span><b>Wind down</b><small>4:15 AM</small></span><input type="checkbox" data-rem="sleep"></label>
+  <button class="secondary full" id="askNotifications">Request notification permission</button><p id="notificationStatus" class="muted small"></p>
+ </div>
+ <div class="card"><h3>Data on this iPhone</h3><p class="muted">Your entries are saved in this browser on this device. Export a backup before clearing Safari data or changing devices.</p><div class="button-row"><button class="secondary" id="export">Export backup</button><label class="secondary file-button">Import backup<input type="file" id="import" accept="application/json"></label></div><button class="danger full" id="reset">Reset app data</button></div>
+ <div class="card"><h3>Install on iPhone</h3><ol class="steps"><li>Open this link in Safari.</li><li>Tap Share.</li><li>Choose <b>Add to Home Screen</b>.</li><li>Open Life OS from the Home Screen.</li></ol></div>
 </section>
 </main>
-<footer>BUILT FOR YOUR REAL LIFE <span>·</span> ONE DAY AT A TIME</footer>
+<footer>MADE FOR YOUR REAL LIFE · ONE DAY AT A TIME</footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 </body></html>
